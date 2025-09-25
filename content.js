@@ -193,69 +193,6 @@ function fromMetaAndHTML(){
   return out;
 }
 
-// ---- Visual indicator functions ------------------------------------
-function createVisualIndicator(results) {
-  // Remove existing indicator
-  const existing = document.getElementById('job-date-finder-indicator');
-  if (existing) existing.remove();
-
-  if (!results || results.length === 0) return;
-
-  const best = results[0];
-  const indicator = document.createElement('div');
-  indicator.id = 'job-date-finder-indicator';
-  indicator.innerHTML = `
-    <div style="position: fixed; top: 10px; right: 10px; z-index: 99999; 
-                background: linear-gradient(135deg, #1a7f37, #2ea043); 
-                color: white; padding: 8px 12px; border-radius: 6px; 
-                font-family: system-ui, -apple-system, sans-serif; 
-                font-size: 12px; line-height: 1.3; 
-                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-                cursor: pointer; transition: all 0.2s ease;
-                max-width: 280px; word-wrap: break-word;">
-      📅 <strong>Job Posted:</strong><br>
-      <span style="opacity: 0.9;">${best.iso ? new Date(best.iso).toLocaleDateString() : best.raw}</span>
-      <div style="font-size: 10px; opacity: 0.7; margin-top: 2px;">
-        Click to copy • ${best.source}
-      </div>
-    </div>
-  `;
-  
-  const indicatorEl = indicator.firstElementChild;
-  indicatorEl.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(best.iso || best.raw);
-      indicatorEl.style.background = 'linear-gradient(135deg, #0969da, #1f6feb)';
-      indicatorEl.innerHTML = indicatorEl.innerHTML.replace('Click to copy', 'Copied!');
-      setTimeout(() => {
-        indicatorEl.style.background = 'linear-gradient(135deg, #1a7f37, #2ea043)';
-        indicatorEl.innerHTML = indicatorEl.innerHTML.replace('Copied!', 'Click to copy');
-      }, 1500);
-    } catch (e) {
-      console.log('Copy failed:', e);
-    }
-  });
-
-  indicatorEl.addEventListener('mouseenter', () => {
-    indicatorEl.style.transform = 'scale(1.05)';
-  });
-  
-  indicatorEl.addEventListener('mouseleave', () => {
-    indicatorEl.style.transform = 'scale(1)';
-  });
-
-  document.body.appendChild(indicator);
-  
-  // Auto-hide after 8 seconds
-  setTimeout(() => {
-    if (indicator.parentNode) {
-      indicator.style.opacity = '0';
-      indicator.style.transform = 'translateX(100%)';
-      setTimeout(() => indicator.remove(), 300);
-    }
-  }, 8000);
-}
-
 // ---- runner with rescan & SPA hooks ------------------------------------
 let lastResultsStr = "";
 let lastEmitTs = 0;
@@ -274,11 +211,6 @@ function scanAndEmit(reason="scan"){
 
   window.__JOB_DATE_FINDER__ = { results };
   document.dispatchEvent(new CustomEvent("JOB_DATE_READY"));
-  
-  // Show visual indicator for first successful scan
-  if (reason.includes('initial') && results.length > 0) {
-    setTimeout(() => createVisualIndicator(results), 1000);
-  }
   
   try { chrome.runtime?.sendMessage({ type:"JOB_DATE_RESULTS", results, reason }); } catch {}
 }

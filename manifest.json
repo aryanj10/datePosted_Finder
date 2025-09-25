@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Job Post Date Finder",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Automatically finds and displays job posting dates on job boards. No more manual source code searching!",
   "permissions": [
     "activeTab",
