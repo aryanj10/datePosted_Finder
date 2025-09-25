@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Job Post Date Finder",
+  "version": "1.2.0",
+  "description": "Automatically finds and displays job posting dates on job boards. No more manual source code searching!",
+  "permissions": [
+    "activeTab",
+    "scripting", 
+    "clipboardWrite",
+    "storage",
+    "contextMenus",
+    "notifications"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "action": { 
+    "default_title": "Find job post date", 
+    "default_popup": "popup.html"
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "find-job-date": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Show job post date popup"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
