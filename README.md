@@ -2,6 +2,10 @@
 
 A smart browser extension that automatically finds and displays job posting dates on any job board website. Say goodbye to manually searching through source code with Ctrl+U and Ctrl+F!
 
+> **Note:** Currently not working on Greenhouse-hosted job sites.
+
+<img src="assets/image.png" />
+
 ## Features ✨
 
 - **🔍 Smart Detection**: Automatically finds job posting dates from multiple sources:
